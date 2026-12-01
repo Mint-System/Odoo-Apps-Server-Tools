@@ -23,10 +23,6 @@
         >auth_disable_password_login.view_users_form_simple_modif</field>
         <field name="model">res.users</field>
         <field name="inherit_id" ref="base.view_users_form_simple_modif" />
-        <field name="arch" type="xml">
-            <xpath expr="//div[@name='auth']" position="attributes">
-                <attribute name="invisible">disable_password_login</attribute>
-            </xpath>
-        </field>
+        <field name="active" eval="False" />
     </record>
 </odoo>
