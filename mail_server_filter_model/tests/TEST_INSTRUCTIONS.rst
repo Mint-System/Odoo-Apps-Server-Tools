@@ -20,3 +20,9 @@ Disallow send message:
 - Send a message on the same contact
 - Ensure the mail is not send
 - Open Settings > Technical > Emails, open the mail and check the error message
+
+No model:
+
+- Add res.partner to allowed models
+- Go to Settings > Users, open an internal user and change the password
+- Ensure the security notification email shows up in mailpit

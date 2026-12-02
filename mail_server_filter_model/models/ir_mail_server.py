@@ -13,5 +13,6 @@ class IrMailServer(models.Model):
     model_ids = fields.Many2many(
         "ir.model",
         string="Allowed Models",
-        help="This server will only be used to send emailsrelated to these models",
+        help="This server will only be used to send emails related to these models. "
+        "Emails not related to any model are always allowed.",
     )

@@ -19,7 +19,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_server_filter_model/models/mail_mail.py:0
 msgid "(none)"
-msgstr ""
+msgstr "(keine)"
 
 #. module: mail_server_filter_model
 #: model:ir.model.fields,field_description:mail_server_filter_model.field_ir_mail_server__model_ids
@@ -60,5 +60,9 @@ msgstr ""
 
 #. module: mail_server_filter_model
 #: model:ir.model.fields,help:mail_server_filter_model.field_ir_mail_server__model_ids
-msgid "This server will only be used to send emails related to these models"
-msgstr "Dieser Server versendet nur E-Mails in Bezug auf diese Datenmodelle"
+msgid ""
+"This server will only be used to send emails related to these models. Emails "
+"not related to any model are always allowed."
+msgstr ""
+"Dieser Server versendet nur E-Mails in Bezug auf diese Datenmodelle. E-Mails "
+"ohne Bezug zu einem Modell werden immer versendet."

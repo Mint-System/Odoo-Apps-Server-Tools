@@ -21,7 +21,9 @@ class MailMail(models.Model):
     ):
         if mail_server:
             allowed_models = mail_server.model_ids.mapped("model")
-            blocked = self.filtered(lambda m: not m.model or m.model not in allowed_models)
+            # Mails not related to a model are allowed, e.g. security
+            # notifications created by res.users without a model.
+            blocked = self.filtered(lambda m: m.model and m.model not in allowed_models)
             if blocked:
                 blocked.write(
                     {
@@ -30,7 +32,7 @@ class MailMail(models.Model):
                         "failure_reason": _(
                             "Outgoing mail server '%(server)s' is not allowed to send emails for model '%(model)s'.",
                             server=mail_server.name,
-                            model=blocked[:1].model or _("(none)"),
+                            model=blocked[:1].model,
                         ),
                     }
                 )
