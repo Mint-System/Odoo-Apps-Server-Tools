@@ -1,17 +1,17 @@
 ---
-commit_ref:
+commit_ref: ed0397aa46c873b469d468c46fb2aa51445195ea
 title: "Filter model allow none"
 author: "Janik von Rotz <login@janikvonrotz.ch>"
-session_id:
+session_id: 01a235af-73cc-71f4-bf75-9237466155e1
 action: execute
-state: draft
-date_completed: YYYY-MM-DD
-harness:
-provider:
-model:
-sandbox:
-input_tokens:
-output_tokens:
+state: completed
+date_completed: 2026-12-02
+harness: pi
+provider: deepseek
+model: deepseek-v4-1-flash-1017
+sandbox: local
+input_tokens: 60272
+output_tokens: 20825
 ---
 
 # Filter model allow none
@@ -51,5 +51,30 @@ A local mailpit instance is running.
 ## Worklog
 
 @Clanker Add a summary here once the task has been completed.
+
+Security notifications sent by `res.users._notify_security_setting_update` create `mail.mail`
+records without `model` and `res_id`, so the filter rejected them with
+`...(none)`. The filter in `models/mail_mail.py` now only blocks mails that have a model
+which is missing in *Allowed Models*:
+
+- `blocked = self.filtered(lambda m: m.model and m.model not in allowed_models)`
+- Dropped the `_("(none)")` fallback in the error message, since `m.model` is always
+  set on blocked mails.
+
+An earlier attempt added `and mail_server.model_ids` to skip filtering when *Allowed Models*
+was empty. That disabled filtering entirely and let `res.partner` mails through; it was
+reverted and the original semantics (empty list blocks model mails) are kept.
+
+Verified on database `19.0` with a `mailpit` server on `localhost:1025`:
+
+| Allowed Models | Mail | Result |
+| --- | --- | --- |
+| `[]` | `res.partner` | blocked, `... keine E-Mails für das Modell 'res.partner'` |
+| `res.partner` | `res.partner` | sent |
+| `[]` | no model (security alert) | sent |
+
+Changed files in `mail_server_filter_model`: `models/mail_mail.py` (fix),
+`models/ir_mail_server.py` (help text), `i18n/de.po`, `__manifest__.py` (19.0.1.1.0)
+and `tests/TEST_INSTRUCTIONS.rst` (added "No model" case).
 
 @Clanker If author confirms results set frontmatter state to completed, otherwise to aborted. Update date, harness, sandbox, provider and model. If you have access to session info update token count. Finally, update the changelog with the most important changes.
