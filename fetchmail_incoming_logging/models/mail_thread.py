@@ -22,19 +22,21 @@ class MailThread(models.AbstractModel):
             log_message += f" | message_id: {message_id}"
         if attachment_ids:
             log_message += f" | attachments: {len(attachment_ids)}"
-        
+
         name = f"fetchmail_{message_id}" if message_id else "fetchmail"
 
-        self.env["ir.logging"].sudo().create({
-            "name": name,
-            "type": "server",
-            "level": "INFO",
-            "dbname": self.env.cr.dbname,
-            "message": log_message,
-            "func": func,
-            "path": "",
-            "line": "1",
-        })
+        self.env["ir.logging"].sudo().create(
+            {
+                "name": name,
+                "type": "server",
+                "level": "INFO",
+                "dbname": self.env.cr.dbname,
+                "message": log_message,
+                "func": func,
+                "path": "",
+                "line": "1",
+            }
+        )
 
     @api.model
     def message_parse(self, message, save_original=False):
@@ -49,9 +51,7 @@ class MailThread(models.AbstractModel):
 
     @api.model
     def message_route(self, message, message_dict, model=None, thread_id=None, custom_values=None):
-        routes = super().message_route(
-            message, message_dict, model, thread_id=thread_id, custom_values=custom_values
-        )
+        routes = super().message_route(message, message_dict, model, thread_id=thread_id, custom_values=custom_values)
         self._fetchmail_log_message(
             "message_route",
             message_id=message_dict.get("message_id"),

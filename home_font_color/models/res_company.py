@@ -2,7 +2,7 @@
 
 import logging
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -10,12 +10,10 @@ _logger = logging.getLogger(__name__)
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-
     home_font_color = fields.Char(
         string="Home Font Color",
         default="#FFFFFF",
     )
-
 
     @api.model
     def get_home_font_color(self):

@@ -21,7 +21,9 @@ git clone git@github.com:Mint-System/Odoo-Apps-Server-Tools.git ./addons/server_
 | [base_external_mssql](base_external_mssql) |         Establish connection to external mssql database. |
 | [base_module_user_acl](base_module_user_acl) |         Restricted access to apps app. |
 | [base_user_acl](base_user_acl) |         Base module for ACL modules. |
+| [fetchmail_incoming_logging](fetchmail_incoming_logging) |         Log mail.thread processing methods to ir.logging for incoming emails. |
 | [home_background_image](home_background_image) |         Set a background image for the Odoo company. |
+| [home_font_color](home_font_color) |         Define font color on home menu. |
 | [mail_format_with_parent](mail_format_with_parent) |         Use name of parent for mailing if partner has no name. |
 | [mail_server_filter](mail_server_filter) |         Filter outgoing and incoming mail server by database name. |
 | [mail_service_users](mail_service_users) |         Exclude service users from warranty contract. |

@@ -5,7 +5,6 @@
     }
 }
 
-
 .o_web_client.o_home_menu_background .o_main_navbar {
     color: var(--o-home-menu-caption-color, #fff);
 
@@ -20,8 +19,8 @@
     }
 
     // icons (fa / oi) usually inherit, but some set their own color
-    .fa, .oi {
+    .fa,
+    .oi {
         color: inherit;
     }
-
 }

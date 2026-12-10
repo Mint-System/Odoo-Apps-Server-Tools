@@ -11,19 +11,15 @@
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "depends": ["base"],
-    "data": [
-        "views/res_company.xml"
-    ],
+    "data": ["views/res_company.xml"],
     "installable": True,
     "application": False,
     "auto_install": False,
     "images": ["images/screen.png"],
     "assets": {
-        "web.assets_backend": 
-            [
-                "home_font_color/static/src/webclient/**/*.scss",
-                "home_font_color/static/src/webclient/**/*.js"
-            ],
+        "web.assets_backend": [
+            "home_font_color/static/src/webclient/**/*.scss",
+            "home_font_color/static/src/webclient/**/*.js",
+        ],
     },
-    
 }
